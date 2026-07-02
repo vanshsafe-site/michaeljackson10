@@ -50,7 +50,7 @@ const songs = [
   {
     rank: 5,
     title: "Man in the Mirror",
-    year: 1988,
+    year: 1987,
     blurb:
       "Unlike many pop hits, Man in the Mirror delivers a powerful message about personal responsibility and making the world a better place.",
     highlights: [
