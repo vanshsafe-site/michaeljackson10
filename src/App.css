@@ -1,38 +1,442 @@
-.App {
-  text-align: center;
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --stage-black: #08070a;
+  --stage-black-raised: #131017;
+  --stage-black-raised-hover: #1a1620;
+  --spotlight-gold: #eab54d;
+  --spotlight-gold-soft: rgba(234, 181, 77, 0.12);
+  --spotlight-gold-dim: #7a6330;
+  --thriller-red: #a53434;
+  --bone: #f1ead9;
+  --bone-dim: #a79c8c;
+  --hairline: #262230;
+
+  --display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "Courier New", monospace;
 }
 
-.App-logo {
-  height: 40vmin;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 1200px 600px at 50% 0%, rgba(234, 181, 77, 0.06), transparent 60%),
+    var(--stage-black);
+  color: var(--bone);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--spotlight-gold);
+  color: var(--stage-black);
+}
+
+.mj-app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+  position: relative;
+}
+
+/* ---------- Header / hero ---------- */
+
+.mj-hero {
+  position: relative;
+  padding: 110px 0 72px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.mj-hero::before {
+  content: "";
+  position: absolute;
+  top: -45%;
+  left: 50%;
+  width: 1000px;
+  height: 1000px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(234, 181, 77, 0.2) 0%,
+    rgba(234, 181, 77, 0.06) 38%,
+    transparent 65%
+  );
+  pointer-events: none;
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.mj-eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--spotlight-gold);
+  margin: 0 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.mj-hero h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(44px, 9.5vw, 100px);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  margin: 0;
+  color: var(--bone);
+  text-shadow: 0 0 50px rgba(234, 181, 77, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.mj-hero h1 span {
+  color: var(--spotlight-gold);
+  display: inline-block;
+}
+
+.mj-hero p {
+  max-width: 540px;
+  margin: 26px auto 0;
+  color: var(--bone-dim);
+  font-size: 16px;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+
+.mj-hero-line {
+  width: 64px;
+  height: 2px;
+  margin: 32px auto 0;
+  background: linear-gradient(90deg, transparent, var(--spotlight-gold), transparent);
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Section labels ---------- */
+
+.mj-section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 64px 0 24px;
+}
+
+.mj-section-label span {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  white-space: nowrap;
+}
+
+.mj-section-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spotlight-gold);
+  flex-shrink: 0;
+}
+
+.mj-section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--hairline), transparent);
+}
+
+/* ---------- Song list / cards ---------- */
+
+.mj-song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mj-song-card {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 22px;
+  padding: 30px 26px;
+  background: var(--stage-black-raised);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid transparent;
+  border-radius: 10px;
+  transition: border-color 0.25s ease, background 0.25s ease,
+    transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mj-song-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 0% 0%,
+    var(--spotlight-gold-soft),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.mj-song-card:hover {
+  border-color: var(--hairline);
+  border-left-color: var(--spotlight-gold);
+  background: var(--stage-black-raised-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.mj-song-card:hover::before {
+  opacity: 1;
+}
+
+.mj-rank {
+  font-family: var(--display);
+  font-size: 60px;
+  line-height: 1;
+  color: var(--spotlight-gold-dim);
+  transition: color 0.25s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.mj-song-card:hover .mj-rank {
+  color: var(--spotlight-gold);
+}
+
+.mj-song-body {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.mj-song-body h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: 0.01em;
+  margin: 0 0 6px;
+  color: var(--bone);
+  line-height: 1.1;
+}
+
+.mj-year {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--stage-black);
+  background: var(--spotlight-gold-dim);
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.mj-blurb {
+  margin: 16px 0 16px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--bone-dim);
+  max-width: 60ch;
+}
+
+.mj-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  flex-wrap: wrap;
+  gap: 8px 10px;
 }
 
-.App-link {
-  color: #61dafb;
+.mj-highlights li {
+  font-size: 11.5px;
+  font-family: var(--mono);
+  color: var(--spotlight-gold);
+  border: 1px solid var(--spotlight-gold-dim);
+  border-radius: 999px;
+  padding: 6px 12px;
+  letter-spacing: 0.02em;
+  background: rgba(234, 181, 77, 0.04);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* ---------- Honorable mentions ---------- */
+
+.mj-mentions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mj-mentions span {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--bone-dim);
+  padding: 9px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.mj-mentions span:hover {
+  border-color: var(--spotlight-gold-dim);
+  color: var(--bone);
+}
+
+/* ---------- Legacy / closing ---------- */
+
+.mj-legacy {
+  color: var(--bone-dim);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.mj-legacy h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 34px;
+  color: var(--bone);
+  margin: 0 0 16px;
+  line-height: 1.1;
+}
+
+.mj-legacy p {
+  margin: 0 0 16px;
+}
+
+.mj-legacy strong {
+  color: var(--spotlight-gold);
+  font-weight: 500;
+}
+
+.mj-footer-line {
+  margin-top: 72px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--spotlight-gold-dim);
+}
+
+/* ---------- Responsive: tablet ---------- */
+
+@media (max-width: 720px) {
+  .mj-app {
+    padding: 0 18px 72px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .mj-hero {
+    padding: 80px 0 56px;
+  }
+
+  .mj-song-card {
+    padding: 24px 20px;
+  }
+}
+
+/* ---------- Responsive: mobile ---------- */
+
+@media (max-width: 560px) {
+  .mj-hero {
+    padding: 64px 0 44px;
+  }
+
+  .mj-hero p {
+    font-size: 15px;
+  }
+
+  .mj-section-label {
+    margin: 48px 0 20px;
+  }
+
+  .mj-song-card {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 22px 18px;
+    border-radius: 8px;
+  }
+
+  .mj-rank {
+    font-size: 40px;
+  }
+
+  .mj-song-body h3 {
+    font-size: 23px;
+  }
+
+  .mj-blurb {
+    font-size: 14px;
+    margin: 12px 0 14px;
+  }
+
+  .mj-highlights li {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .mj-legacy h2 {
+    font-size: 27px;
+  }
+
+  .mj-legacy {
+    font-size: 14px;
+  }
+
+  .mj-mentions span {
+    font-size: 12px;
+    padding: 8px 13px;
+  }
+}
+
+/* ---------- Responsive: very small phones ---------- */
+
+@media (max-width: 380px) {
+  .mj-app {
+    padding: 0 14px 56px;
+  }
+
+  .mj-hero h1 {
+    font-size: 38px;
+  }
+
+  .mj-song-card {
+    padding: 18px 14px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mj-hero::before {
+    animation: none;
+  }
+  .mj-song-card,
+  .mj-mentions span {
+    transition: none;
   }
 }

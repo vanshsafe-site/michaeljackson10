@@ -1,70 +1,94 @@
-# Getting Started with Create React App
+# Top 10 Michael Jackson Songs — React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small, content-driven React app that presents a ranked countdown of Michael Jackson's greatest songs, styled around a "stage spotlight" visual concept: a near-black stage backdrop, a warm gold spotlight glow, and condensed display type built for a concert-poster feel.
 
-## Available Scripts
+## Preview
 
-In the project directory, you can run:
+- Hero section with a pulsing spotlight glow and title
+- A 10-song countdown, each card showing rank, title, year, description, and highlight tags
+- Honorable mentions as interactive pill tags
+- Legacy / closing copy section
+- Fully responsive down to small mobile screens
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React (function components, no external state libraries)
+- Plain CSS with custom properties (design tokens) — no CSS framework required
+- Google Fonts: **Bebas Neue** (display), **Inter** (body), **JetBrains Mono** (labels/tags)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project Structure
 
-### `npm test`
+```
+src/
+├── App.js                     # Top-level component, assembles the page
+├── App.css                    # All styling — design tokens + responsive rules
+├── data.js                    # Song data + honorable mentions list
+└── components/
+    ├── Header.js               # Hero title/intro
+    ├── SongCard.js              # Single ranked song card
+    ├── SongList.js               # Maps song data into SongCard components
+    ├── HonorableMentions.js       # Pill list of honorable mentions
+    └── Legacy.js                   # Closing "Legacy" + "Final Thoughts" copy
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+This is a components-only drop-in — it assumes an existing React project (Create React App, Vite, etc.).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Copy the contents of `src/` into your project's `src/` folder (merge if you already have files there).
+2. Make sure `App.js` is imported into your app's entry point, e.g.:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   ```jsx
+   // index.js
+   import React from "react";
+   import ReactDOM from "react-dom/client";
+   import App from "./App";
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+   const root = ReactDOM.createRoot(document.getElementById("root"));
+   root.render(<App />);
+   ```
 
-### `npm run eject`
+3. Install dependencies and run:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+   ```bash
+   npm install
+   npm start
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+No additional npm packages are required — the app only uses React itself.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Fonts
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+`App.css` pulls Bebas Neue, Inter, and JetBrains Mono from Google Fonts via an `@import` at the top of the file. If your project blocks external font imports (e.g. strict CSP), instead add this to your `index.html` `<head>`:
 
-## Learn More
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+and remove the `@import` line from `App.css`.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Customizing
 
-### Code Splitting
+**Colors, type, and spacing** all live as CSS custom properties at the top of `App.css`:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```css
+:root {
+  --stage-black: #08070a;
+  --spotlight-gold: #eab54d;
+  --bone: #f1ead9;
+  /* ...etc */
+}
+```
 
-### Analyzing the Bundle Size
+Change these to re-theme the whole app without touching component markup.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+**Song data** lives entirely in `src/data.js` — edit the `songs` array (rank, title, year, blurb, highlights) or the `honorableMentions` array to update content without touching any component.
 
-### Making a Progressive Web App
+## Responsive Behavior
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Breakpoints are set at `720px`, `560px`, and `380px`. Below `560px`, song cards switch from a two-column (rank + content) layout to a single stacked column, and type sizes scale down for comfortable reading on phones. Motion (the hero's pulsing glow, hover transitions) is disabled automatically for users with `prefers-reduced-motion` set.
 
-### Advanced Configuration
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Content adapted from the source article "Top 10 Michael Jackson Songs of All Time." Code is free to use and modify for your own projects.
